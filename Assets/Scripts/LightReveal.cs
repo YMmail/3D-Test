@@ -13,6 +13,7 @@ public class LightReveal : MonoBehaviour
     [Tooltip("ค่อยๆ โผล่/จางเร็วแค่ไหน (มาก = เร็ว)")] public float fadeSpeed = 4f;
     [Tooltip("🚨 ทางเดินวนที่จะปลดล็อกตอนเจอ")] public LoopCorridor unlockLoop;
     [Tooltip("Renderer ที่จะซ่อน/โชว์ (เว้นว่าง = ทุกอันในตัวนี้)")] public Renderer[] renderers;
+    [Tooltip("เลื่อนจุดเช็คแสง (world) เช่น ของติดผนังโค้งที่ลึกเข้าไป ให้เช็คที่ระยะเดิม")] public Vector3 checkPointOffset = Vector3.zero;
 
     // --- 2. สถานะ ---
     public bool Revealed { get; private set; }
@@ -33,7 +34,7 @@ public class LightReveal : MonoBehaviour
     // --- 4. ทุกเฟรม: เช็คว่าโดนไฟฉายไหม ---
     void Update()
     {
-        bool lit = Flashlight.Instance != null && Flashlight.Instance.IsLighting(transform.position, 1f); // ทั้งกรวยแสงที่เห็นจริง
+        bool lit = Flashlight.Instance != null && Flashlight.Instance.IsLighting(transform.position + checkPointOffset, 1f); // ทั้งกรวยแสงที่เห็นจริง
         litTime = lit ? litTime + Time.deltaTime : 0f;
 
         if (!Revealed && litTime >= holdTime)
