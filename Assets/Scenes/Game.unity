@@ -59402,6 +59402,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a5014002687d15c4495211f26738b23d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 00837618fedb5d049bd7dbc87cc32e21, type: 2}
     - target: {fileID: 919132149155446097, guid: a5014002687d15c4495211f26738b23d, type: 3}
       propertyPath: m_Name
       value: Wood_Plank
