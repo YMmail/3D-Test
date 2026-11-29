@@ -14,7 +14,8 @@ public class OpeningFall : MonoBehaviour
     [Tooltip("จอดำค้างกี่วินาทีก่อนเริ่มร่วง")] public float blackHold = 0.8f;
     [Tooltip("จอค่อยๆ สว่างกี่วินาที")] public float fadeTime = 1.5f;
     [Tooltip("ตกถึงพื้นแล้วนิ่งอยู่กี่วินาที ก่อนบังคับได้")] public float getUpTime = 1.0f;
-    [Tooltip("ตอนตกถึงพื้น ตัวยุบลงเท่าไหร่ (0 = ไม่ยุบ)")] [Range(0f, 0.5f)] public float squash = 0.25f;
+    [Tooltip("ตอนตกถึงพื้น ตัวยุบลงเท่าไหร่ (0 = ไม่ยุบ)")] [Range(0f, 0.5f)] public float squash = 0.2f;
+    [Tooltip("ยุบค้างกี่วินาทีแล้วเด้งกลับทันที")] public float squashHold = 0.08f;
 
     // กำลังเล่นฉากเปิด (สคริปต์อื่นเช็คได้)
     public static bool Playing { get; private set; }
@@ -58,29 +59,30 @@ public class OpeningFall : MonoBehaviour
         {
             fadeT += Time.deltaTime;
             black.color = new Color(0f, 0f, 0f, 1f - Mathf.Clamp01(fadeT / fadeTime));
-            if (!landed && Time.time - t0 > 0.3f && player.IsGrounded) landed = true;
+            if (!landed && Time.time - t0 > 0.3f && player.IsGrounded)
+            {
+                landed = true;
+                if (model != null && squash > 0f) StartCoroutine(Squash(model)); // ยุบทันทีตอนถึงพื้น
+            }
             if (Time.time - t0 > 6f) landed = true; // กันค้าง
             yield return null;
         }
         Destroy(canvas.gameObject);
 
-        // 2.3 ตกถึงพื้น: ตัวยุบแล้วค่อยๆ ลุก
-        if (model != null && squash > 0f)
-        {
-            Vector3 baseScale = model.localScale;
-            for (float t = 0f; t < getUpTime; t += Time.deltaTime)
-            {
-                float k = t / getUpTime;
-                float s = squash * (1f - k) * (1f - k);
-                model.localScale = new Vector3(baseScale.x * (1f + s * 0.5f), baseScale.y * (1f - s), baseScale.z * (1f + s * 0.5f));
-                yield return null;
-            }
-            model.localScale = baseScale;
-        }
-        else yield return new WaitForSeconds(getUpTime);
+        // 2.3 ตกถึงพื้นแล้ว รออีกนิดก่อนให้บังคับได้
+        yield return new WaitForSeconds(getUpTime);
 
         player.canMove = true;
         Playing = false;
+    }
+
+    // ยุบลงทันที → ค้างแป๊บเดียว → เด้งกลับขนาดเดิมทันที (ไม่ค่อยๆ ยืดแบบพุดดิ้ง)
+    IEnumerator Squash(Transform model)
+    {
+        Vector3 baseScale = model.localScale;
+        model.localScale = new Vector3(baseScale.x * (1f + squash * 0.5f), baseScale.y * (1f - squash), baseScale.z * (1f + squash * 0.5f));
+        yield return new WaitForSeconds(squashHold);
+        model.localScale = baseScale;
     }
 
     void OnDestroy() { Playing = false; }
