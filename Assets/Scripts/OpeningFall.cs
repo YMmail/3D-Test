@@ -13,7 +13,7 @@ public class OpeningFall : MonoBehaviour
     [Tooltip("เริ่มร่วงจากความสูงเท่าไหร่ (เมตร) ปากปล่องอยู่ที่ประมาณ 10")] public float startHeight = 9f;
     [Tooltip("จอดำค้างกี่วินาทีก่อนเริ่มร่วง")] public float blackHold = 0.8f;
     [Tooltip("จอค่อยๆ สว่างกี่วินาที")] public float fadeTime = 1.5f;
-    [Tooltip("ตกถึงพื้นแล้วนิ่งอยู่กี่วินาที ก่อนบังคับได้")] public float getUpTime = 1.0f;
+    [Tooltip("ตกถึงพื้นแล้วนิ่งอยู่กี่วินาที ก่อนบังคับได้")] public float getUpTime = 0f;
     [Tooltip("ตอนตกถึงพื้น ตัวยุบลงเท่าไหร่ (0 = ไม่ยุบ)")] [Range(0f, 0.5f)] public float squash = 0.2f;
     [Tooltip("ยุบค้างกี่วินาทีแล้วเด้งกลับทันที")] public float squashHold = 0.08f;
 
@@ -63,6 +63,7 @@ public class OpeningFall : MonoBehaviour
             {
                 landed = true;
                 if (model != null && squash > 0f) StartCoroutine(Squash(model)); // ยุบทันทีตอนถึงพื้น
+                if (getUpTime <= 0f) player.canMove = true;                       // เดินได้ทันทีที่เท้าแตะพื้น
             }
             if (Time.time - t0 > 6f) landed = true; // กันค้าง
             yield return null;
