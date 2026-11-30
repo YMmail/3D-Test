@@ -24966,6 +24966,7 @@ GameObject:
   - component: {fileID: 483232668}
   - component: {fileID: 483232670}
   - component: {fileID: 483232669}
+  - component: {fileID: 483232671}
   m_Layer: 0
   m_Name: Wooden_Box
   m_TagString: Untagged
@@ -25045,6 +25046,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 483232667}
   m_Mesh: {fileID: 4068373912626513877, guid: deb49b8f41802f64d8658e7f04373382, type: 3}
+--- !u!65 &483232671
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 483232667}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.014376532, y: 0.010968044, z: 0.021991437}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &490264811
 GameObject:
   m_ObjectHideFlags: 0
@@ -33331,6 +33353,7 @@ GameObject:
   - component: {fileID: 680176116}
   - component: {fileID: 680176118}
   - component: {fileID: 680176117}
+  - component: {fileID: 680176119}
   m_Layer: 0
   m_Name: Wooden_Box
   m_TagString: Untagged
@@ -33410,6 +33433,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 680176115}
   m_Mesh: {fileID: 4068373912626513877, guid: deb49b8f41802f64d8658e7f04373382, type: 3}
+--- !u!65 &680176119
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 680176115}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.014376532, y: 0.010968045, z: 0.021991435}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &680843395
 GameObject:
   m_ObjectHideFlags: 0
@@ -37117,6 +37161,7 @@ GameObject:
   - component: {fileID: 771555605}
   - component: {fileID: 771555607}
   - component: {fileID: 771555606}
+  - component: {fileID: 771555608}
   m_Layer: 0
   m_Name: Wooden_Box
   m_TagString: Untagged
@@ -37196,6 +37241,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 771555604}
   m_Mesh: {fileID: 4068373912626513877, guid: deb49b8f41802f64d8658e7f04373382, type: 3}
+--- !u!65 &771555608
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771555604}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.014376532, y: 0.010968044, z: 0.021991437}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!43 &772178769
 Mesh:
   m_ObjectHideFlags: 0
@@ -39464,6 +39530,7 @@ GameObject:
   - component: {fileID: 828827393}
   - component: {fileID: 828827395}
   - component: {fileID: 828827394}
+  - component: {fileID: 828827396}
   m_Layer: 0
   m_Name: Wood_Plank
   m_TagString: Untagged
@@ -39543,6 +39610,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 828827392}
   m_Mesh: {fileID: 5302568919011541938, guid: a5014002687d15c4495211f26738b23d, type: 3}
+--- !u!65 &828827396
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 828827392}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0145514095, y: 0.0016682203, z: 0.08777804}
+  m_Center: {x: 0, y: -0.0000000018626451, z: 0}
 --- !u!1 &831324125
 GameObject:
   m_ObjectHideFlags: 0
@@ -41147,6 +41235,7 @@ GameObject:
   - component: {fileID: 885116739}
   - component: {fileID: 885116741}
   - component: {fileID: 885116740}
+  - component: {fileID: 885116742}
   m_Layer: 0
   m_Name: Wooden_Box
   m_TagString: Untagged
@@ -41226,6 +41315,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 885116738}
   m_Mesh: {fileID: 4068373912626513877, guid: deb49b8f41802f64d8658e7f04373382, type: 3}
+--- !u!65 &885116742
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885116738}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.014376534, y: 0.010968044, z: 0.021991441}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &888045730
 GameObject:
   m_ObjectHideFlags: 0
@@ -67957,6 +68067,7 @@ GameObject:
   - component: {fileID: 1457690898}
   - component: {fileID: 1457690900}
   - component: {fileID: 1457690899}
+  - component: {fileID: 1457690901}
   m_Layer: 0
   m_Name: Chemical_Tank
   m_TagString: Untagged
@@ -68036,6 +68147,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1457690897}
   m_Mesh: {fileID: -5076798556035486163, guid: c68970aa7ff526a40b4e061a9debd511, type: 3}
+--- !u!65 &1457690901
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457690897}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.021451788, y: 0.020556588, z: 0.021451786}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1459414469 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a5014002687d15c4495211f26738b23d, type: 3}

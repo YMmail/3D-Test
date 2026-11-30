@@ -48,6 +48,10 @@ public class FishAI : MonoBehaviour
     Vector3 lungeFrom, lungeTo;
     Transform player;
     Rigidbody playerBody;
+    float phase;           // สุ่มจังหวะว่ายแต่ละตัวไม่ให้พร้อมกัน
+    Transform model;       // โมเดลลูก (ส่ายหาง/ลอยขึ้นลง)
+    Quaternion modelBaseRot;
+    Vector3 modelBasePos;
     [Tooltip("💡 เล็งล่วงหน้าตามที่มาริสาเดิน (0 = งับตำแหน่งเดิม หลบง่าย / 1 = เดาทางแม่น)")] [Range(0f, 1f)] public float leadAim = 0.6f;
 
     // --- 3. เริ่มต้น ---
@@ -61,6 +65,19 @@ public class FishAI : MonoBehaviour
         var pc = FindFirstObjectByType<PlayerController25D>();
         if (pc != null) { player = pc.transform; playerBody = pc.GetComponent<Rigidbody>(); }
         CurrentState = State.Patrol;
+        phase = Random.value * 10f;
+        model = transform.Find("Model");
+        if (model != null) { modelBaseRot = model.localRotation; modelBasePos = model.localPosition; }
+    }
+
+    // --- 4.5 ให้ดูมีชีวิต: ส่ายหาง + ลอยขึ้นลงเบาๆ (เร็วขึ้นตอนไล่/หนี) ---
+    void LateUpdate()
+    {
+        if (model == null) return;
+        bool fast = CurrentState == State.Chase || CurrentState == State.Flee;
+        float wag = Mathf.Sin(Time.time * (fast ? 11f : 6f) + phase) * (fast ? 16f : 9f);
+        model.localRotation = modelBaseRot * Quaternion.Euler(0f, wag, 0f);
+        model.localPosition = modelBasePos + Vector3.up * Mathf.Sin(Time.time * 1.8f + phase) * 0.04f;
     }
 
     // --- 4. ทุกเฟรม ---
@@ -81,14 +98,16 @@ public class FishAI : MonoBehaviour
             case State.Patrol:
                 // ว่ายไป-กลับรอบบ้าน
                 float targetX = Mathf.Clamp(home.x + patrolDir * patrolRange, minX + 0.4f, maxX - 0.4f); // ไม่ให้เป้าหมายเลยขอบ (ไม่งั้นปลาค้างที่ขอบ)
-                SwimTowards(new Vector3(targetX, swimY, Mathf.Lerp(minZ, maxZ, 0.5f)), patrolSpeed);
+                SwimTowards(new Vector3(targetX, swimY, Mathf.Lerp(minZ, maxZ, 0.5f + 0.5f * Mathf.Sin(Time.time * 0.9f + phase))), patrolSpeed);
                 if (Mathf.Abs(transform.position.x - targetX) < 0.3f) patrolDir *= -1f;
                 if (playerReachable && Mathf.Abs(dx) < detectRange) CurrentState = State.Chase;
                 break;
 
             case State.Chase:
-                // ว่ายไปใต้มาริสา (ชิดขอบน้ำฝั่งทางเดิน)
-                SwimTowards(new Vector3(p.x, swimY, maxZ), chaseSpeed);
+                // ว่ายวนไปมาใต้มาริสา (ไม่จอดนิ่ง แม้มาริสาจะอยู่นอกเขตน้ำของปลา)
+                float swayX = Mathf.Sin(Time.time * 1.7f + phase) * 0.9f;
+                float swayZ = Mathf.Lerp(minZ, maxZ, 0.5f + 0.5f * Mathf.Sin(Time.time * 1.3f + phase));
+                SwimTowards(new Vector3(p.x + swayX, swimY, swayZ), chaseSpeed);
                 if (!playerReachable || Mathf.Abs(dx) > detectRange * 1.5f) { home = transform.position; CurrentState = State.Patrol; }
                 else if (Mathf.Abs(dx) < attackRange) { CurrentState = State.Warn; timer = warnTime; }
                 break;
@@ -131,7 +150,7 @@ public class FishAI : MonoBehaviour
             case State.Flee:
                 // ว่ายหนีไปฝั่งตรงข้ามกับมาริสา
                 float away = transform.position.x - p.x >= 0f ? 1f : -1f;
-                SwimTowards(new Vector3(transform.position.x + away * 3f, swimY, minZ), fleeSpeed);
+                SwimTowards(new Vector3(transform.position.x + away * 3f, swimY, Mathf.Lerp(minZ, maxZ, 0.5f + 0.5f * Mathf.Sin(Time.time * 2.2f + phase))), fleeSpeed); // ว่ายส่ายหนี ไม่จอดนิ่งที่ขอบ
                 timer -= Time.deltaTime;
                 if (timer <= 0f) { home = transform.position; CurrentState = State.Patrol; }
                 break;
