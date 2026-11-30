@@ -30489,7 +30489,7 @@ Transform:
   m_GameObject: {fileID: 613218361}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 43.7, y: 2.2, z: 4.3}
+  m_LocalPosition: {x: 55.3, y: 0.9, z: 4.62}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -30514,8 +30514,8 @@ MonoBehaviour:
   fadeSpeed: 4
   unlockLoop: {fileID: 0}
   renderers: []
-  checkPointOffset: {x: 0, y: 0, z: -0.62}
-  minLightY: 1.4
+  checkPointOffset: {x: 0, y: 0, z: -0.2}
+  minLightY: -999
 --- !u!1 &616666618
 GameObject:
   m_ObjectHideFlags: 0
@@ -93515,8 +93515,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkFadeZone
   entrance: {x: -0.5, y: 0, z: 2}
-  fullDarkDepth: 17.5
-  maxDark: 1
+  fullDarkDepth: 12
+  maxDark: 0.7
 --- !u!4 &1960004585
 Transform:
   m_ObjectHideFlags: 0
