@@ -104733,7 +104733,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlobShadow
   shadowMaterial: {fileID: 2100000, guid: 707e766778ab4b44ca95886c8279f781, type: 2}
   size: 0.85
-  opacity: 0.95
+  opacity: 0.475
   maxHeight: 4
   waterSurfaces:
   - {fileID: 794675525}
