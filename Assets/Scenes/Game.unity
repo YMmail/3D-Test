@@ -79194,9 +79194,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8a127688a227484590cb990b0d7f78e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightingZone
-  sunIntensity: 1
-  ambientIntensity: 1
-  reflectionIntensity: 1
+  sunIntensity: 0.25
+  ambientIntensity: 0.4
+  reflectionIntensity: 0.4
   blendTime: 1.5
 --- !u!65 &1663050291
 BoxCollider:
