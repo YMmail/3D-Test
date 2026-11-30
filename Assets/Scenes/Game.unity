@@ -16172,7 +16172,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: db946f2deaa68ae458e8cb3e61d1cc33, type: 2}
+  - {fileID: 2100000, guid: f0566e19a18b5664981b0612ccda6337, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -21115,7 +21115,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: db946f2deaa68ae458e8cb3e61d1cc33, type: 2}
+  - {fileID: 2100000, guid: f0566e19a18b5664981b0612ccda6337, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -55154,6 +55154,40 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1159132023}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1160804560 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5935725084627036014, guid: 8295e5b3fc46fa54f8a10362cc588fe2, type: 3}
+  m_PrefabInstance: {fileID: 695217220953119974}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1160804563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160804560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1161570619
 GameObject:
   m_ObjectHideFlags: 0
@@ -76163,7 +76197,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: db946f2deaa68ae458e8cb3e61d1cc33, type: 2}
+  - {fileID: 2100000, guid: f0566e19a18b5664981b0612ccda6337, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -79194,9 +79228,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8a127688a227484590cb990b0d7f78e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightingZone
-  sunIntensity: 0.25
-  ambientIntensity: 0.4
-  reflectionIntensity: 0.4
+  sunIntensity: 0.15
+  ambientIntensity: 0.3
+  reflectionIntensity: 0.3
   blendTime: 1.5
 --- !u!65 &1663050291
 BoxCollider:
@@ -86810,9 +86844,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8a127688a227484590cb990b0d7f78e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightingZone
-  sunIntensity: 0.05
-  ambientIntensity: 0.18
-  reflectionIntensity: 0.15
+  sunIntensity: 0.15
+  ambientIntensity: 0.3
+  reflectionIntensity: 0.3
   blendTime: 1.5
 --- !u!65 &1790792345
 BoxCollider:
@@ -86983,7 +87017,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: db946f2deaa68ae458e8cb3e61d1cc33, type: 2}
+  - {fileID: 2100000, guid: f0566e19a18b5664981b0612ccda6337, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -87750,7 +87784,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: db946f2deaa68ae458e8cb3e61d1cc33, type: 2}
+  - {fileID: 2100000, guid: f0566e19a18b5664981b0612ccda6337, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -104592,6 +104626,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: -6478536213147159724, guid: 3e5ad6b05743d3246b054ba53d22d9d1, type: 3}
+    - target: {fileID: 4562166367026118643, guid: 8295e5b3fc46fa54f8a10362cc588fe2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4562166367026118643, guid: 8295e5b3fc46fa54f8a10362cc588fe2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4562166367026118643, guid: 8295e5b3fc46fa54f8a10362cc588fe2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
     - target: {fileID: 5924272752850670544, guid: 8295e5b3fc46fa54f8a10362cc588fe2, type: 3}
       propertyPath: m_Name
       value: HeldFlashlight_Light
@@ -104707,6 +104753,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1033548256483242428, guid: 8295e5b3fc46fa54f8a10362cc588fe2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 695217220953119982}
+    - targetCorrespondingSourceObject: {fileID: 5935725084627036014, guid: 8295e5b3fc46fa54f8a10362cc588fe2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1160804563}
   m_SourcePrefab: {fileID: 100100000, guid: 8295e5b3fc46fa54f8a10362cc588fe2, type: 3}
 --- !u!114 &695217220953119975 stripped
 MonoBehaviour:
