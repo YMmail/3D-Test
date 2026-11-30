@@ -80,7 +80,7 @@ public class FishAI : MonoBehaviour
         {
             case State.Patrol:
                 // ว่ายไป-กลับรอบบ้าน
-                float targetX = home.x + patrolDir * patrolRange;
+                float targetX = Mathf.Clamp(home.x + patrolDir * patrolRange, minX + 0.4f, maxX - 0.4f); // ไม่ให้เป้าหมายเลยขอบ (ไม่งั้นปลาค้างที่ขอบ)
                 SwimTowards(new Vector3(targetX, swimY, Mathf.Lerp(minZ, maxZ, 0.5f)), patrolSpeed);
                 if (Mathf.Abs(transform.position.x - targetX) < 0.3f) patrolDir *= -1f;
                 if (playerReachable && Mathf.Abs(dx) < detectRange) CurrentState = State.Chase;
