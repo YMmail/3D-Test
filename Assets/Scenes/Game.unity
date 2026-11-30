@@ -30489,7 +30489,7 @@ Transform:
   m_GameObject: {fileID: 613218361}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.25881907, z: -0, w: 0.9659259}
-  m_LocalPosition: {x: 57.76, y: -0.5, z: 2.1}
+  m_LocalPosition: {x: 57.76, y: -0.5, z: 0.9}
   m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -30514,7 +30514,7 @@ MonoBehaviour:
   fadeSpeed: 4
   unlockLoop: {fileID: 0}
   renderers: []
-  checkPointOffset: {x: -0.08, y: 0.3, z: 0.1}
+  checkPointOffset: {x: -0.16, y: 0.2, z: 0}
   minLightY: -999
 --- !u!1 &616666618
 GameObject:
