@@ -95684,8 +95684,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2015036687}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.5, z: -0, w: 0.8660254}
-  m_LocalPosition: {x: -8.15, y: 1.35, z: 6.6}
+  m_LocalRotation: {x: -0, y: 0.5, z: -0, w: 0.8660254}
+  m_LocalPosition: {x: -1.9, y: 0.95, z: 9.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -95710,7 +95710,7 @@ MonoBehaviour:
   fadeSpeed: 4
   unlockLoop: {fileID: 0}
   renderers: []
-  checkPointOffset: {x: 0.6, y: 0, z: -0.2}
+  checkPointOffset: {x: -0.6, y: 0, z: -0.2}
   minLightY: -999
 --- !u!1 &2017078562
 GameObject:
